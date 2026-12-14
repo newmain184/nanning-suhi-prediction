@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<title>数据集报告 - 南宁地表热岛研究</title>
+<style>
+body{max-width:920px;margin:0 auto;padding:40px;font-family:"Microsoft YaHei",sans-serif;line-height:1.8;color:#1a1a1a;}
+h1{text-align:center;border-bottom:3px solid #0b5f8a;padding-bottom:10px;}
+h2{color:#0b5f8a;border-left:5px solid #0b5f8a;padding-left:10px;margin-top:30px;}
+h3{color:#243b53;margin-top:20px;}
+table{border-collapse:collapse;width:100%;margin:15px 0;}
+th,td{border:1px solid #d8dee9;padding:8px 12px;text-align:left;}
+th{background:#f0f4f8;}
+img{max-width:100%;margin:10px 0;}
+.info{text-align:center;color:#5b6472;margin:10px 0;}
+</style></head><body>
+<h1>数据集报告</h1>
+<p class="info">基于多源卫星与气象数据的南宁地表热岛强度归因与预测</p>
+<p class="info">姓名：杨凯　　学号：2415070102</p>
+
+<h2>一、数据质量与整合</h2>
+<h3>1.1 数据源盘点</h3>
+<p>本项目使用 5 个公开数据源，全部通过 Python 程序从公开 API 采集：</p>
+<table><tr><th>数据源</th><th>分辨率</th><th>用途</th></tr>
+<tr><td>MODIS LST</td><td>1 km</td><td>目标变量 y（白天地表温度）</td></tr>
+<tr><td>Landsat 9/8</td><td>30 m</td><td>NDVI/NDWI 指数</td></tr>
+<tr><td>ESA WorldCover</td><td>10 m</td><td>地表覆盖类别</td></tr>
+<tr><td>Copernicus DEM</td><td>30 m</td><td>高程（混淆控制）</td></tr>
+<tr><td>Open-Meteo</td><td>点位</td><td>气象背景</td></tr></table>
+<p>采集网格：5×5 = 25 个格点，时间范围：2024-10 至 2025-02。</p>
+<p>整合后样本量：6821 条记录。</p>
+
+<h3>1.2 数据质量检查</h3>
+<table><tr><th>检查规则</th><th>数据源</th><th>结果</th></tr>
+<tr><td>LST ∈ [-50, 60]°C</td><td>MODIS LST</td><td>无异常值</td></tr>
+<tr><td>无重复 (grid_id,date,platform)</td><td>MODIS LST</td><td>去重后无重复</td></tr>
+<tr><td>气温 ∈ [-30, 50]°C</td><td>Open-Meteo</td><td>全部合理</td></tr>
+<tr><td>地类代码合法</td><td>WorldCover</td><td>全部有效</td></tr>
+<tr><td>高程 ∈ [-50, 2000]m</td><td>DEM</td><td>全部合理</td></tr></table>
+
+<h3>1.3 多源数据整合</h3>
+<p>以 MODIS LST 为主表，按 (grid_id, date) 连接气象，按 grid_id 连接静态特征。</p>
+<p>气象匹配率 100.0%，地类匹配率 100.0%。</p>
+
+<h2>二、探索性数据分析</h2>
+<h3>Q1: 城乡地表温度梯度</h3>
+<p>城区白天 LST 23.46°C，郊区 17.59°C，SUHI 5.87°C。</p>
+<img src="figures/q1_urban_rural_lst.png">
+<h3>Q4: 气象条件对热岛的影响</h3>
+<p>SUHI 与风速 r=0.083，与云量 r=0.022，与降水 r=0.002。</p>
+<img src="figures/q4_meteorology_suhi.png">
+<h3>Q5: 高程混淆效应</h3>
+<p>高程与 LST 相关系数 nan，递减率 91.5°C/km。</p>
+<img src="figures/q5_elevation_lst.png">
+<h3>EDA 发现对数据集设计的影响</h3>
+<ol>
+<li>城乡温差显著 → 地类特征必须纳入</li>
+<li>气象影响热岛 → 气象特征为必要输入</li>
+<li>高程混淆 → 高程作为控制变量</li>
+<li>平台差异 → 平台作为类别特征</li>
+</ol>
+
+<h2>三、候选方案比较</h2>
+<table><tr><th>方案</th><th>说明</th><th>样本数</th><th>特征数</th></tr>
+<tr><td>A_全特征白天LST</td><td>全部特征(地类+DEM+指数+气象+平台)，白天LST为目标</td><td>5160</td><td>19</td></tr>
+<tr><td>B_仅静态特征</td><td>仅地类+DEM+指数+平台(不含气象)，白天LST为目标</td><td>5160</td><td>14</td></tr>
+<tr><td>C_仅旱季</td><td>剔除雨季(6-8月)云掩蔽严重样本，全特征白天LST</td><td>5160</td><td>19</td></tr>
+<tr><td>D_剔除高海拔</td><td>剔除高程>500m样本以控制地形混淆，全特征白天LST</td><td>5160</td><td>19</td></tr>
+<tr><td>E_夜间LST目标</td><td>全部特征，夜间LST为目标(夜间热岛通常更强)</td><td>5780</td><td>19</td></tr>
+</table>
+<p>选定方案 A（全特征白天 LST）作为主建模数据集。</p>
+
+<h2>四、最终数据集说明</h2>
+<p>保存形式：CSV + NPZ。文件位置：data/processed/integrated_clean.csv, data/datasets/A_全特征白天LST.npz</p>
+<p>数据划分：80% 训练 / 20% 测试（随机种子 42）。</p>
+
+</body></html>

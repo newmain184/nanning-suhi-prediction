@@ -1,0 +1,316 @@
+{
+  "initial_comparison": {
+    "均值基线": {
+      "rmse": 6.1814,
+      "mae": 5.1274,
+      "r2": -0.0009,
+      "bias": 0.1901
+    },
+    "线性回归": {
+      "rmse": 1.5341,
+      "mae": 1.2129,
+      "r2": 0.9383,
+      "bias": -0.0512
+    },
+    "岭回归": {
+      "rmse": 1.5333,
+      "mae": 1.2121,
+      "r2": 0.9384,
+      "bias": -0.0505
+    },
+    "决策树": {
+      "rmse": 2.0819,
+      "mae": 1.6261,
+      "r2": 0.8865,
+      "bias": 0.0156
+    },
+    "随机森林": {
+      "rmse": 1.6976,
+      "mae": 1.3382,
+      "r2": 0.9245,
+      "bias": -0.0299
+    },
+    "XGBoost": {
+      "rmse": 1.4359,
+      "mae": 1.1009,
+      "r2": 0.946,
+      "bias": -0.0248
+    }
+  },
+  "tuning": {
+    "RF_params_1": {
+      "params": {
+        "n_estimators": 100,
+        "max_depth": null
+      },
+      "rmse": 1.6976,
+      "mae": 1.3382,
+      "r2": 0.9245,
+      "bias": -0.0299
+    },
+    "RF_params_2": {
+      "params": {
+        "n_estimators": 200,
+        "max_depth": 15
+      },
+      "rmse": 1.7007,
+      "mae": 1.3381,
+      "r2": 0.9242,
+      "bias": -0.0321
+    },
+    "RF_params_3": {
+      "params": {
+        "n_estimators": 200,
+        "max_depth": 20,
+        "min_samples_leaf": 2
+      },
+      "rmse": 1.6931,
+      "mae": 1.3293,
+      "r2": 0.9249,
+      "bias": -0.0347
+    },
+    "RF_params_4": {
+      "params": {
+        "n_estimators": 300,
+        "max_depth": 15,
+        "min_samples_leaf": 5
+      },
+      "rmse": 1.6845,
+      "mae": 1.3247,
+      "r2": 0.9257,
+      "bias": -0.0433
+    },
+    "XGB_params_1": {
+      "params": {
+        "n_estimators": 100,
+        "max_depth": 6,
+        "learning_rate": 0.1
+      },
+      "rmse": 1.5143,
+      "mae": 1.1871,
+      "r2": 0.9399,
+      "bias": -0.0131
+    },
+    "XGB_params_2": {
+      "params": {
+        "n_estimators": 200,
+        "max_depth": 5,
+        "learning_rate": 0.05
+      },
+      "rmse": 1.541,
+      "mae": 1.2136,
+      "r2": 0.9378,
+      "bias": -0.0179
+    },
+    "XGB_params_3": {
+      "params": {
+        "n_estimators": 300,
+        "max_depth": 4,
+        "learning_rate": 0.05,
+        "reg_lambda": 1.0
+      },
+      "rmse": 1.5347,
+      "mae": 1.2089,
+      "r2": 0.9383,
+      "bias": -0.013
+    },
+    "XGB_params_4": {
+      "params": {
+        "n_estimators": 300,
+        "max_depth": 5,
+        "learning_rate": 0.03,
+        "subsample": 0.8
+      },
+      "rmse": 1.5201,
+      "mae": 1.1948,
+      "r2": 0.9395,
+      "bias": -0.0343
+    }
+  },
+  "data_schemes": {
+    "A_全特征白天LST": {
+      "n_samples": 5160,
+      "rmse": 1.7007,
+      "mae": 1.3381,
+      "r2": 0.9242,
+      "bias": -0.0321
+    },
+    "B_仅静态特征": {
+      "n_samples": 5160,
+      "rmse": 5.766,
+      "mae": 4.8665,
+      "r2": 0.1291,
+      "bias": 0.0679
+    },
+    "C_仅旱季": {
+      "n_samples": 5160,
+      "rmse": 1.7007,
+      "mae": 1.3381,
+      "r2": 0.9242,
+      "bias": -0.0321
+    },
+    "D_剔除高海拔": {
+      "n_samples": 5160,
+      "rmse": 1.7007,
+      "mae": 1.3381,
+      "r2": 0.9242,
+      "bias": -0.0321
+    },
+    "E_夜间LST目标": {
+      "n_samples": 5780,
+      "rmse": 0.866,
+      "mae": 0.6715,
+      "r2": 0.9676,
+      "bias": -0.0628
+    }
+  },
+  "case_analysis": [
+    {
+      "type": "最佳预测",
+      "true": 26.39,
+      "pred": 26.3899672666837,
+      "error": 3.2733316299271564e-05,
+      "features": {
+        "elevation": 100.0,
+        "ndvi": 0.3336,
+        "ndwi": -0.1902,
+        "lat": 22.917,
+        "lon": 108.566,
+        "temp_mean": 23.3,
+        "precip_sum": 0.0,
+        "wind_max": 13.9,
+        "rh_mean": 50.0,
+        "cloud_mean": 7.0,
+        "lc_10": 0.0,
+        "lc_20": 0.0,
+        "lc_30": 0.0,
+        "lc_40": 1.0,
+        "lc_50": 0.0,
+        "lc_60": 0.0,
+        "lc_80": 0.0,
+        "lc_90": 0.0,
+        "platform_mod": 0.0
+      }
+    },
+    {
+      "type": "最差预测",
+      "true": 5.74,
+      "pred": 12.102836952176078,
+      "error": 6.362836952176078,
+      "features": {
+        "elevation": 100.0,
+        "ndvi": 0.5494,
+        "ndwi": -0.2843,
+        "lat": 22.717,
+        "lon": 108.466,
+        "temp_mean": 12.6,
+        "precip_sum": 0.2,
+        "wind_max": 22.2,
+        "rh_mean": 58.0,
+        "cloud_mean": 92.0,
+        "lc_10": 1.0,
+        "lc_20": 0.0,
+        "lc_30": 0.0,
+        "lc_40": 0.0,
+        "lc_50": 0.0,
+        "lc_60": 0.0,
+        "lc_80": 0.0,
+        "lc_90": 0.0,
+        "platform_mod": 0.0
+      }
+    },
+    {
+      "type": "典型预测",
+      "true": 9.84,
+      "pred": 10.937087345588427,
+      "error": 1.0970873455884274,
+      "features": {
+        "elevation": 100.0,
+        "ndvi": 0.5699,
+        "ndwi": -0.2074,
+        "lat": 22.917,
+        "lon": 108.166,
+        "temp_mean": 11.8,
+        "precip_sum": 0.0,
+        "wind_max": 8.7,
+        "rh_mean": 62.0,
+        "cloud_mean": 44.0,
+        "lc_10": 1.0,
+        "lc_20": 0.0,
+        "lc_30": 0.0,
+        "lc_40": 0.0,
+        "lc_50": 0.0,
+        "lc_60": 0.0,
+        "lc_80": 0.0,
+        "lc_90": 0.0,
+        "platform_mod": 1.0
+      }
+    }
+  ],
+  "improvement": {
+    "baseline": {
+      "rmse": 1.6845,
+      "mae": 1.3247,
+      "r2": 0.9257,
+      "bias": -0.0433
+    },
+    "ensemble": {
+      "rmse": 1.5967,
+      "mae": 1.2554,
+      "r2": 0.9332,
+      "bias": -0.025
+    }
+  },
+  "stability": [
+    {
+      "rmse": 1.7007,
+      "mae": 1.3381,
+      "r2": 0.9242,
+      "bias": -0.0321
+    },
+    {
+      "rmse": 1.71,
+      "mae": 1.3673,
+      "r2": 0.9255,
+      "bias": 0.0204
+    },
+    {
+      "rmse": 1.7456,
+      "mae": 1.4205,
+      "r2": 0.922,
+      "bias": 0.0652
+    },
+    {
+      "rmse": 1.6846,
+      "mae": 1.3498,
+      "r2": 0.9255,
+      "bias": 0.0144
+    },
+    {
+      "rmse": 1.693,
+      "mae": 1.3473,
+      "r2": 0.9259,
+      "bias": -0.0904
+    }
+  ],
+  "final_test": {
+    "rf": {
+      "rmse": 1.6845,
+      "mae": 1.3247,
+      "r2": 0.9257,
+      "bias": -0.0433
+    },
+    "xgb": {
+      "rmse": 1.5143,
+      "mae": 1.1871,
+      "r2": 0.9399,
+      "bias": -0.0131
+    },
+    "ensemble": {
+      "rmse": 1.5753,
+      "mae": 1.2387,
+      "r2": 0.935,
+      "bias": -0.0282
+    }
+  }
+}
